@@ -671,14 +671,23 @@ Here follow some specific types:
 
 :   Horizontal margin of separators without text (defined by ^sep()).
 
-`sep_margin_y` = __integer__ (default 5)
+`sep_margin_y` = __integer__ (default 2)
 
-:   Vertical margin of separators without text (defined by ^sep()).
+:   Vertical margin above and below a separator without text (`^sep()`).
 
-    `sep_height` is deprecated and retained for compatibility with existing
-    configuration files. A warning is issued when it is used. If both
-    `sep_height` and `sep_margin_y` are specified, `sep_margin_y` takes
-    precedence.
+    The total height of the separator area is calculated as:
+
+        1 + 2 * sep_margin_y
+
+    where 1 represents the separator line thickness.
+
+    The default value of 2 preserves the previous default separator height of 5 pixels.
+
+    **sep_height** is deprecated and retained for backward compatibility.
+    Its value is converted to an equivalent vertical margin.
+    If both `sep_height` and `sep_margin_y` are specified,
+
+  `sep_margin_y` takes precedence.
 
 `sep_text_height` = __integer__ (default 25)
 

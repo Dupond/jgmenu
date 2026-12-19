@@ -1331,7 +1331,7 @@ static int read_csv_file(FILE *fp, bool ispipemenu)
 		if (!strncmp(item->name, "^sep(", 5)) {
 			item->selectable = 0;
 			if (item->name[5] == '\0')
-				item->area.h = config.sep_margin_y;
+				item->area.h = 1 + 2 * config.sep_margin_y;
 			else
 				item->area.h = config.sep_text_height;
 		}

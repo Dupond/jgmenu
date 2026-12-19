@@ -73,7 +73,7 @@ void config_set_defaults(void)
 	config.item_halign	   = LEFT;
 
 	config.sep_margin_x	   = 5;
-	config.sep_margin_y	   = 5;
+	config.sep_margin_y	   = 2;
 	config.sep_text_height = 25;
 	config.sep_markup	   = NULL;
 	config.sep_halign	   = CENTER;
@@ -548,7 +548,7 @@ void config_post_process(void)
 	if (sep_margin_y_set)
 		config.sep_margin_y = sep_margin_y;
 	else if (sep_height_set)
-		config.sep_margin_y = sep_height;
+		config.sep_margin_y = sep_height / 2;
 
 	/*
 	 * The menu-border is drawn 'inside' the menu. Therefore, padding_* has
